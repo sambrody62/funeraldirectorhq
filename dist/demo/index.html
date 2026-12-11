@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hartwell &amp; Sons | Funeral Home Demo</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#22262b;--mute:#666d75;--line:#e2ded6;--accent:#2f4f6b;--accent-soft:#e6edf3;--warm:#8a5a2b;--warm-soft:#f6ecdf;--ok:#2d6a4f;--ok-soft:#e1f0e8;--bad:#9b2c2c;--bad-soft:#f8e4e4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+h1{font-size:30px;line-height:1.2}h2{font-size:22px}h3{font-size:17px}
+p{margin:0}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+.bar{background:#1d2a36;color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;flex-wrap:wrap}
+.bar b{font-size:15px}
+.bar .demo{font-size:13px;opacity:.75;margin-left:auto}
+.switch{display:flex;background:#31424f;border-radius:10px;padding:3px}
+.switch button{border:0;background:none;color:#cfd8df;padding:8px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+.switch button.on{background:#fff;color:#1d2a36}
+.layout{flex:1;display:flex;min-height:0}
+nav{width:230px;background:var(--card);border-right:1px solid var(--line);padding:14px 10px;overflow:auto;flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:650}
+nav .count{float:right;background:var(--warm);color:#fff;border-radius:999px;font-size:12px;padding:0 8px;font-weight:600}
+main{flex:1;overflow:auto;padding:28px 32px 60px}
+section{display:none;max-width:980px;margin:0 auto}
+section.on{display:block}
+.replaces{background:var(--warm-soft);color:var(--warm);border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0 22px}
+.lead{color:var(--mute);margin-top:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:12px;align-items:center}
+.between{justify-content:space-between}
+.mute{color:var(--mute)}.small{font-size:14px}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.big{padding:14px 22px;font-size:17px}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{color:var(--bad)}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warm{background:var(--warm-soft);color:var(--warm)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:22px;flex-shrink:0}
+.avatar.lg{width:120px;height:120px;font-size:40px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:14px;font-weight:600}
+input[type=text],input[type=tel],input[type=email],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+textarea{min-height:110px;resize:vertical}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.hero{background:#2b3a48;color:#fff;border-radius:14px;padding:36px 32px}
+.hero p{opacity:.85;margin-top:8px}
+.stat b{display:block;font-size:28px;font-family:Georgia,serif}
+.pick{cursor:pointer;border:2px solid var(--line)}
+.pick.on{border-color:var(--accent);background:var(--accent-soft)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.check input{width:20px;height:20px;margin-top:2px;flex-shrink:0}
+.done{display:none;background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:12px 14px;font-weight:600}
+.done.on{display:block}
+.steps{display:flex;gap:8px;margin-bottom:16px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--accent)}
+.map{height:150px;border-radius:10px;background:repeating-linear-gradient(45deg,#e7ebe6,#e7ebe6 12px,#dfe5df 12px,#dfe5df 24px);display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cal .day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:150px}
+.ev{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;padding:6px 8px;font-size:13px;margin-top:8px}
+.ev.warm{border-color:var(--warm);background:var(--warm-soft)}
+@media(max-width:820px){.layout{flex-direction:column}nav{width:auto;display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav button{white-space:nowrap;width:auto}main{padding:20px 16px 50px}.g2,.g3,.g4,.cal{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="hartwell.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+
+<header>
+  <div class="bar"><div class="bar-inner">
+    <div class="demo-note"><span class="status-dot"></span>Interactive demo <span class="fiction">· Fictional home and families</span></div>
+    <div class="switch" aria-label="Demo view">
+      <button id="sw-f" onclick="side('f')">Family site</button>
+      <button id="sw-b" onclick="side('b')">Back office</button>
+    </div>
+  </div></div>
+  <div class="masthead">
+    <button class="brand" onclick="show(activeSide === 'f' ? 'f-home' : 'b-today')" aria-label="Hartwell and Sons home">
+      <span class="seal" aria-hidden="true">H</span>
+      <span>Hartwell <i>&amp;</i> Sons<small>Funeral Home</small></span>
+    </button>
+    <nav id="family-nav" aria-label="Family site"></nav>
+    <span class="office-label">Staff workspace</span>
+  </div>
+</header>
+<div class="layout">
+<nav id="nav" aria-label="Back office"></nav>
+<main>
+
+<!-- ================= FAMILY SITE ================= -->
+
+<section id="f-home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="overline"><span></span>Maple Ridge · Est. 1948</div>
+      <h1>Caring for<br><em>Maple Ridge.</em></h1>
+      <p>Three generations of the Hartwell family, here for yours.<br>We answer the phone day and night.</p>
+      <div class="hero-actions">
+        <a class="btn call" href="tel:5550142200"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m7 3 3 5-3 2c1 3 4 6 7 7l2-3 5 3c0 3-2 5-4 4C10 20 4 14 3 7c0-2 1-4 4-4Z"/></svg> (555) 014-2200</a>
+        <a class="hero-link" href="#f-need" data-go="f-need">A death has occurred <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="section-head"><h2>Recent obituaries</h2><a data-go="f-obits" href="#f-obits">All obituaries <span aria-hidden="true">→</span></a></div>
+  <div class="grid g3" id="home-obits"></div>
+  <div class="section-head"><h2>Services this week</h2></div>
+  <div class="card services">
+    <table>
+      <tr><td><b>Eleanor M. Whitaker</b><br><span class="mute small">Visitation</span></td><td>Thursday, 4:00 to 7:00 PM</td><td>Hartwell &amp; Sons chapel</td></tr>
+      <tr><td><b>Eleanor M. Whitaker</b><br><span class="mute small">Funeral service</span></td><td>Friday, 11:00 AM</td><td>St. Anne's Church</td></tr>
+      <tr id="home-memorial"></tr>
+    </table>
+  </div>
+  <div class="replaces">This family site sits on the funeral home’s own domain.</div>
+</section>
+
+<section id="f-obits">
+  <h1>Obituaries</h1>
+  <div class="replaces">Replaces the vendor's obituary listing. Every page here is yours and stays up for good.</div>
+  <p class="lead">Find a family notice in our Maple Ridge archive.</p>
+  <div class="archive-filters"><label>Search by name<input type="text" id="obit-search" placeholder="First or last name" oninput="renderObits()"></label>
+    <label>Year of death<select id="archive-year" onchange="renderObits()"><option value="">All years</option></select></label></div>
+  <div class="stack" style="margin-top:16px" id="obit-list"></div>
+</section>
+
+<section id="f-obit">
+  <a data-go="f-obits" href="#" class="small">Back to all obituaries</a>
+  <div class="card" style="margin-top:12px">
+    <div class="row" style="gap:20px;align-items:flex-start;flex-wrap:wrap">
+      <div class="avatar lg">EW</div>
+      <div style="flex:1;min-width:240px">
+        <h1>Eleanor M. Whitaker</h1>
+        <p class="mute">March 3, 1941 to December 2, 2026 &middot; Maple Ridge</p>
+        <div class="row" style="margin-top:14px;flex-wrap:wrap">
+          <a class="btn pri" data-go="f-flowers">Send flowers</a>
+          <a class="btn" data-go="f-donate">Donate in her memory</a>
+          <a class="btn">Share</a>
+          <a class="btn">Get updates</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="replaces">Replaces the vendor's obituary page. The flower button goes to your local florist and you see every order.</div>
+  <div class="grid g2">
+    <div class="stack">
+      <div class="card">
+        <h3>Her story</h3>
+        <p style="margin-top:8px">Eleanor taught third grade at Maple Ridge Elementary for 34 years and never forgot a student's name. She loved her garden, the Sunday crossword, and beating her grandchildren at cards.</p>
+        <p style="margin-top:10px">She is survived by her children Anne and Thomas, five grandchildren, and her sister Ruth.</p>
+      </div>
+      <div class="card">
+        <div class="row between"><h3>Memories and condolences</h3><span class="pill">12</span></div>
+        <div class="stack" style="margin-top:12px">
+          <div><b>Carol Jensen</b> <span class="mute small">former student</span><p>Mrs. Whitaker is the reason I became a teacher. She made every one of us feel like her favorite.</p></div>
+          <div><b>The Okafor family</b><p>Our neighbor for thirty years. The street will not be the same without her roses.</p></div>
+        </div>
+        <div class="field" style="margin-top:14px"><label>Leave a memory</label><textarea placeholder="Share a memory or a few kind words"></textarea></div>
+        <div class="row" style="margin-top:10px"><button class="btn pri" onclick="flash('memo-done')">Post</button><span class="mute small">The family sees it after the funeral home approves it.</span></div>
+        <div class="done" id="memo-done" style="margin-top:10px">Thank you. Your message was sent for approval.</div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <h3>Services</h3>
+        <table style="margin-top:6px">
+          <tr><td><b>Visitation</b></td><td>Thursday, Dec 10<br>4:00 to 7:00 PM<br><span class="mute small">Hartwell &amp; Sons chapel</span></td></tr>
+          <tr><td><b>Funeral</b></td><td>Friday, Dec 11<br>11:00 AM<br><span class="mute small">St. Anne's Church</span></td></tr>
+        </table>
+        <div class="row" style="margin-top:10px;flex-wrap:wrap"><a class="btn">Add to calendar</a><a class="btn">Watch the livestream</a></div>
+      </div>
+      <a class="card" href="#f-about" data-go="f-about">Chapel entrance and parking · 14 Elm Street</a>
+    </div>
+  </div>
+</section>
+
+<section id="f-notice">
+  <a data-go="f-obits" href="#f-obits" class="small">Back to all obituaries</a>
+  <div class="notice-header"><span class="avatar" id="notice-initials"></span><div><h1 id="notice-name"></h1><p class="mute" id="notice-dates"></p></div></div>
+  <div class="grid g2"><article class="card"><h2>Remembering <span id="notice-first"></span></h2><p id="notice-story"></p></article>
+    <div class="card"><h2>Service details</h2><p id="notice-service"></p><a href="#f-about" data-go="f-about">Visiting the chapel</a></div></div>
+</section>
+
+<section id="f-flowers">
+  <a data-go="f-obit" href="#" class="small">Back to Eleanor's page</a>
+  <h1 style="margin-top:8px">Send flowers for Eleanor M. Whitaker</h1>
+  <p class="lead">Made and delivered by Maple Ridge Florist, three blocks from the chapel.</p>
+  <div class="replaces">Replaces the national flower network on your vendor's pages. The order stays in town and you see what you earn.</div>
+  <div class="grid g3" id="flower-grid"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="grid g2">
+      <div class="field"><label>Deliver to</label><select><option>Visitation, Thursday 4:00 PM</option><option>Funeral, Friday 11:00 AM</option><option>The family's home</option></select></div>
+      <div class="field"><label>Your name</label><input type="text" placeholder="Name on the card" data-tour="flower-name"></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label>Card message</label><input type="text" placeholder="With deepest sympathy" data-tour="flower-message"></div>
+    <div class="row between" style="margin-top:16px;flex-wrap:wrap">
+      <div><span class="mute">Total</span> <b id="flower-total" style="font-size:20px">$0</b></div>
+      <button class="btn pri big" data-tour="flower-order" onclick="flash('flower-done')">Order flowers</button>
+    </div>
+    <div class="done" id="flower-done" style="margin-top:12px">Order placed. Maple Ridge Florist will deliver it to the service.</div>
+  </div>
+</section>
+
+<section id="f-donate">
+  <a data-go="f-obit" href="#" class="small">Back to Eleanor's page</a>
+  <h1 style="margin-top:8px">Donate in memory of Eleanor</h1>
+  <p class="lead">The family asked that gifts go to the Maple Ridge Public Library children's room.</p>
+  <div class="replaces">Replaces a third-party fundraising link. The family picks the charity and sees who gave.</div>
+  <div class="card stack">
+    <div class="grid g4" id="donate-grid"></div>
+    <div class="grid g2">
+      <div class="field"><label>Your name</label><input type="text"></div>
+      <div class="field"><label>Email for your receipt</label><input type="email"></div>
+    </div>
+    <label class="check"><input type="checkbox" checked> Tell the family about my gift</label>
+    <div><button class="btn pri big" onclick="flash('donate-done')">Give <span id="donate-amt">$50</span></button></div>
+    <div class="done" id="donate-done">Thank you. Your gift is on its way to the library.</div>
+  </div>
+</section>
+
+<section id="f-need">
+  <h1>A death has occurred</h1>
+  <p class="lead">You do not need to have anything ready. Call us and we will take it from there.</p>
+  <div class="replaces">Replaces a contact form that goes to a shared inbox. This one opens a case and alerts whoever is on call.</div>
+  <div class="grid g2">
+    <div class="card stack">
+      <a class="btn pri big" href="tel:5550142200" style="text-align:center">Call (555) 014-2200, any hour</a>
+      <h3>What happens next</h3>
+      <p>1. We bring your loved one into our care, usually within two hours.</p>
+      <p>2. We meet with you, at our chapel or your home, when you are ready.</p>
+      <p>3. We handle the paperwork, the obituary and the service.</p>
+    </div>
+    <div class="card stack">
+      <h3>Or ask us to call you</h3>
+      <div class="field"><label>Your name</label><input type="text"></div>
+      <div class="field"><label>Your phone</label><input type="tel"></div>
+      <div class="field"><label>Name of the person who died</label><input type="text"></div>
+      <div class="field"><label>Where are they now</label><select><option>At home</option><option>Hospital</option><option>Nursing home or hospice</option><option>Somewhere else</option></select></div>
+      <button class="btn pri" onclick="flash('need-done')">Ask for a call</button>
+      <div class="done" id="need-done">We have your message. Someone will call you within ten minutes.</div>
+    </div>
+  </div>
+</section>
+
+<section id="f-prices">
+  <h1>Services and prices</h1>
+  <p class="lead">Our full price list, in plain words.</p>
+  <div class="replaces">Replaces a PDF nobody can find. Prices come from one list in the back office, so the site is never out of date.</div>
+  <div class="grid g3" id="package-grid"></div>
+  <div class="card" style="margin-top:16px">
+    <div class="row between"><h3>General price list</h3><a class="btn">Download the full list</a></div>
+    <table style="margin-top:8px" id="price-table"></table>
+  </div>
+</section>
+
+<section id="f-plan">
+  <h1>Plan ahead</h1>
+  <p class="lead">Five minutes now spares your family hard decisions later. Nothing here is binding.</p>
+  <div class="replaces">Replaces a long paper form. Each answer lands in the back office as a lead to follow up.</div>
+  <div class="card">
+    <div class="steps"><span id="ps1" class="on"></span><span id="ps2"></span><span id="ps3"></span></div>
+    <div id="plan1" class="stack">
+      <h3>1. Who is this plan for?</h3>
+      <div class="grid g2"><div class="field"><label>Name</label><input type="text"></div><div class="field"><label>Date of birth</label><input type="date"></div></div>
+      <div><button class="btn pri" onclick="plan(2)">Next</button></div>
+    </div>
+    <div id="plan2" class="stack" style="display:none">
+      <h3>2. What would you like?</h3>
+      <div class="grid g2">
+        <div class="field"><label>Burial or cremation</label><select><option>Not sure yet</option><option>Burial</option><option>Cremation</option></select></div>
+        <div class="field"><label>Kind of service</label><select><option>Not sure yet</option><option>Traditional funeral</option><option>Memorial service</option><option>Graveside only</option><option>No service</option></select></div>
+      </div>
+      <div class="field"><label>Anything you want us to know</label><textarea placeholder="Music, readings, a place that matters to you"></textarea></div>
+      <div class="row"><button class="btn" onclick="plan(1)">Back</button><button class="btn pri" onclick="plan(3)">Next</button></div>
+    </div>
+    <div id="plan3" class="stack" style="display:none">
+      <h3>3. How can we reach you?</h3>
+      <div class="grid g2"><div class="field"><label>Phone</label><input type="tel"></div><div class="field"><label>Email</label><input type="email"></div></div>
+      <label class="check"><input type="checkbox"> I would like to talk about paying in advance</label>
+      <div class="row"><button class="btn" onclick="plan(2)">Back</button><button class="btn pri" onclick="flash('plan-done')">Send my plan</button></div>
+      <div class="done" id="plan-done">Thank you. We saved your wishes and will call you this week.</div>
+    </div>
+  </div>
+</section>
+
+<section id="f-grief">
+  <h1>Grief support</h1>
+  <p class="lead">You are not expected to do this alone.</p>
+  <div class="replaces">Replaces stock articles. You choose what appears, and families can sign up for a year of short notes.</div>
+  <div class="grid g3">
+    <div class="card"><h3>The first week</h3><p class="mute small" style="margin-top:6px">What needs doing now and what can wait.</p></div>
+    <div class="card"><h3>Helping children grieve</h3><p class="mute small" style="margin-top:6px">Honest words for different ages.</p></div>
+    <div class="card"><h3>Local support groups</h3><p class="mute small" style="margin-top:6px">Tuesdays at the library, Thursdays at St. Anne's.</p></div>
+    <div class="card"><h3>The paperwork after a death</h3><p class="mute small" style="margin-top:6px">Accounts, benefits and who to tell.</p></div>
+    <div class="card"><h3>Holidays and anniversaries</h3><p class="mute small" style="margin-top:6px">Getting through the hard dates.</p></div>
+    <div class="card"><h3>When to ask for more help</h3><p class="mute small" style="margin-top:6px">Signs that it is time to talk to someone.</p></div>
+  </div>
+  <div class="card row between" style="margin-top:16px;flex-wrap:wrap">
+    <div><h3>A short note each month for a year</h3><p class="mute small">Written by our staff. Stop any time.</p></div>
+    <div class="row"><input type="email" placeholder="Your email" style="width:220px"><button class="btn pri" onclick="flash('grief-done')">Sign up</button></div>
+  </div>
+  <div class="done" id="grief-done" style="margin-top:10px">You are signed up. The first note arrives next week.</div>
+</section>
+
+<section id="f-about">
+  <h1>About us</h1>
+  <p class="lead">Three generations of the Hartwell family, and the same phone number since 1948.</p>
+  <div class="replaces">Replaces the vendor's template page. Staff, hours and locations are edited in Settings.</div>
+  <div class="grid g3">
+    <div class="card row"><div class="avatar">JH</div><div><b>James Hartwell</b><p class="mute small">Funeral director, owner</p></div></div>
+    <div class="card row"><div class="avatar">SH</div><div><b>Sarah Hartwell</b><p class="mute small">Funeral director</p></div></div>
+    <div class="card row"><div class="avatar">DM</div><div><b>Dana Morales</b><p class="mute small">Family care coordinator</p></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h3>Maple Ridge chapel</h3><p>14 Elm Street<br>(555) 014-2200<br><span class="mute small">Office open 9 to 5. Phone answered at all hours.</span></p>
+      <h3>When you arrive</h3><p>Turn into the driveway beside the chapel. The side lot has a level path to the covered entrance. You can also pull up under the canopy to let someone out.</p>
+      <h3>After hours</h3><p>James and Sarah Hartwell take turns answering the night phone. If you need us, call <a href="tel:5550142200">(555) 014-2200</a> and ask for the director on call.</p></div>
+    <figure class="chapel-photo"><img src="chapel.webp" alt="Covered chapel entrance with a paved path from the parking lot"><figcaption>The covered side entrance on Elm Street</figcaption></figure>
+  </div>
+</section>
+
+<!-- ================= BACK OFFICE ================= -->
+
+<section id="b-today">
+  <h1>Today</h1>
+  <p class="lead">Monday, December 7</p>
+  <div class="replaces">Replaces logging in to three systems each morning. Everything that needs you is on this page.</div>
+  <div class="grid g4">
+    <div class="card stat pick" data-go="b-cases"><b>4</b>Families in our care</div>
+    <div class="card stat pick" data-go="b-tributes"><b id="today-trib">3</b>Condolences to approve</div>
+    <div class="card stat pick" data-go="b-flowers"><b>7</b>Flower orders this week</div>
+    <div class="card stat pick" data-go="b-leads"><b>2</b>New plan-ahead requests</div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>Needs you today</h3>
+      <div class="stack" style="margin-top:10px">
+        <div class="row between"><span>Sign the cremation authorization for <b>Robert J. Callahan</b></span><a class="btn" data-go="b-paper">Open</a></div>
+        <div class="row between"><span>Publish the obituary for <b>Margaret Donnelly</b></span><a class="btn" data-go="b-editor">Open</a></div>
+        <div class="row between"><span>Call back <b>Thomas Reyes</b> about planning ahead</span><a class="btn" data-go="b-leads">Open</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row between"><h3>Coming up</h3><a data-go="b-calendar" href="#">Calendar</a></div>
+      <table style="margin-top:6px">
+        <tr><td>Thu 4:00 PM</td><td>Whitaker visitation</td></tr>
+        <tr><td>Fri 11:00 AM</td><td>Whitaker funeral, St. Anne's</td></tr>
+        <tr id="today-memorial"></tr>
+      </table>
+    </div>
+  </div>
+  <div style="margin-top:16px"><a class="btn pri big" data-go="b-call">Take a first call</a></div>
+</section>
+
+<section id="b-call">
+  <h1>First call</h1>
+  <p class="lead">Made for the phone at 2 AM. Six fields and you are done.</p>
+  <div class="replaces">Replaces the paper first-call sheet. Saving it opens the case and starts the paperwork checklist.</div>
+  <div class="card stack">
+    <div class="grid g2">
+      <div class="field"><label>Name of the person who died</label><input type="text" id="call-name"></div>
+      <div class="field"><label>Where are they</label><select data-tour="call-where"><option>At home</option><option>Hospital</option><option>Nursing home or hospice</option><option>Medical examiner</option></select></div>
+      <div class="field"><label>Address for pickup</label><input type="text" data-tour="call-address"></div>
+      <div class="field"><label>Time of death, if known</label><input type="text" placeholder="About 1:30 AM" data-tour="call-time"></div>
+      <div class="field"><label>Caller's name and relationship</label><input type="text" data-tour="call-caller"></div>
+      <div class="field"><label>Caller's phone</label><input type="tel" data-tour="call-phone"></div>
+    </div>
+    <div class="field"><label>Notes</label><textarea placeholder="Stairs, pets, who will be there"></textarea></div>
+    <div><button class="btn pri big" data-tour="call-save" onclick="openCase()">Save and open the case</button></div>
+    <div class="done" id="call-done"></div>
+  </div>
+</section>
+
+<section id="b-cases">
+  <div class="row between"><h1>Cases</h1><a class="btn pri" data-go="b-call">New first call</a></div>
+  <div class="replaces">Replaces the case binder. One line per family, with what is still open.</div>
+  <div class="card"><table id="case-table"></table></div>
+  <div id="whitaker-case" class="card" style="margin-top:16px">
+    <div class="row between"><h3>Eleanor M. Whitaker</h3><span class="pill">Services this week</span></div>
+    <div class="grid g3" style="margin-top:12px">
+      <div><span class="mute small">Family contact</span><br><b>Anne Whitaker-Lowe</b>, daughter<br>(555) 014-7781</div>
+      <div><span class="mute small">Chosen</span><br>Traditional funeral, burial<br>Oak casket</div>
+      <div data-tour="case-balance"><span class="mute small">Balance</span><br><b>$4,180</b> of $8,430</div>
+    </div>
+    <div class="row" style="margin-top:14px;flex-wrap:wrap">
+      <a class="btn" data-go="b-arrange">Arrangements</a><a class="btn" data-go="b-editor">Obituary</a><a class="btn" data-go="b-paper">Paperwork</a><a class="btn" data-go="b-pay">Payments</a>
+    </div>
+  </div>
+  <article id="callahan-case" class="card case-history" hidden tabindex="-1">
+    <h2>Robert J. Callahan</h2><p>Family contact · Maureen Callahan, wife</p>
+    <h3>Case history</h3><ol>
+    <li><b>Dec 4 · First call</b><p>James took Maureen’s call and arranged to bring Bob into our care.</p></li>
+    <li><b>Dec 5 · Arrangement meeting</b><p>Sarah met with Maureen and reserved the chapel for a memorial.</p></li>
+    <li><b>Dec 7 · Service confirmed</b><p>Maureen approved the notice and asked friends from Local 204 to bring photographs.</p></li></ol>
+    <p id="case-memorial"></p><p><strong>Next step</strong> · Review the cremation authorization with Maureen.</p>
+    <div class="hero-actions"><a class="btn" href="#notice/robert-callahan">Family notice</a><a class="btn" data-go="b-paper" href="#b-paper">Paperwork</a><a class="btn" data-go="b-calendar" href="#b-calendar">Calendar</a></div>
+  </article>
+</section>
+
+<section id="b-arrange">
+  <h1>Arrangements</h1>
+  <p class="lead">Eleanor M. Whitaker, with Anne Whitaker-Lowe</p>
+  <div class="replaces">Replaces the handwritten statement. Tick what the family chooses and the itemized total is ready to sign.</div>
+  <div class="grid g2">
+    <div class="card"><h3>What the family chose</h3><div id="arr-items" style="margin-top:8px"></div></div>
+    <div class="card stack">
+      <h3>Statement of goods and services</h3>
+      <table id="arr-statement"></table>
+      <div class="row between"><b>Total</b><b id="arr-total" style="font-size:22px">$0</b></div>
+      <div class="row" style="flex-wrap:wrap"><button class="btn pri" onclick="flash('arr-done')">Send for signature</button><button class="btn">Take a deposit</button><button class="btn">Print</button></div>
+      <div class="done" id="arr-done">Sent to Anne Whitaker-Lowe to sign on her phone.</div>
+    </div>
+  </div>
+</section>
+
+<section id="b-editor">
+  <h1>Obituary editor</h1>
+  <div class="replaces">Replaces the vendor's editor. Type on the left, see the page on the right, publish in one click.</div>
+  <div class="grid g2">
+    <div class="card stack">
+      <div class="field"><label>Full name</label><input type="text" id="ed-name" value="Margaret &quot;Peggy&quot; Donnelly" oninput="preview()"></div>
+      <div class="grid g2">
+        <div class="field"><label>Born</label><input type="text" id="ed-born" value="June 14, 1938" oninput="preview()"></div>
+        <div class="field"><label>Died</label><input type="text" id="ed-died" value="December 5, 2026" oninput="preview()"></div>
+      </div>
+      <div class="field"><label>Her story</label><textarea id="ed-story" oninput="preview()">Peggy ran the counter at Donnelly's Bakery for forty years and knew every customer's order by heart.</textarea></div>
+      <div class="field"><label>Service</label><input type="text" id="ed-service" value="Monday, Dec 14, 10:00 AM, Hartwell &amp; Sons chapel" oninput="preview()"></div>
+      <div class="field"><label>Photo</label><div class="btn" style="text-align:center">Choose a photo</div></div>
+      <label class="check"><input type="checkbox" checked> Share to our Facebook page</label>
+      <label class="check"><input type="checkbox" checked> Send to the Maple Ridge Gazette</label>
+      <div class="row"><button class="btn pri big" data-tour="ed-publish" onclick="flash('ed-done')">Publish</button><button class="btn">Save draft</button></div>
+      <div class="done" id="ed-done">Published. The family has the link.</div>
+    </div>
+    <div>
+      <p class="mute small" style="margin-bottom:8px">What families will see</p>
+      <div class="card">
+        <div class="row" style="gap:16px;align-items:flex-start"><div class="avatar" id="pv-av">MD</div><div><h2 id="pv-name"></h2><p class="mute" id="pv-dates"></p></div></div>
+        <p id="pv-story" style="margin-top:14px"></p>
+        <p style="margin-top:14px"><b>Service</b><br><span id="pv-service"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="b-tributes">
+  <h1>Condolences to approve</h1>
+  <p class="lead"><span id="trib-count">3</span> waiting. Nothing reaches a family's page until you say so.</p>
+  <div class="replaces">Replaces finding out about a cruel or spam comment from the family. You see every message first.</div>
+  <div class="stack" id="trib-list"></div>
+  <div class="done" id="trib-done">All caught up.</div>
+</section>
+
+<section id="b-calendar">
+  <h1>Calendar</h1>
+  <p class="lead">Week of December 7</p>
+  <div class="replaces">Replaces the whiteboard. Staff, vehicles and the livestream are on each service.</div>
+  <div class="cal">
+    <div class="day"><b>Mon 7</b><div class="ev warm">2:00 PM<br>Arrangement meeting, Donnelly family<br><span class="mute">Sarah</span></div></div>
+    <div class="day"><b>Tue 8</b><div class="ev warm">10:00 AM<br>Transfer from Mercy Hospital<br><span class="mute">Dana, van 1</span></div></div>
+    <div class="day"><b>Wed 9</b></div>
+    <div class="day"><b>Thu 10</b><div class="ev">4:00 to 7:00 PM<br>Whitaker visitation<br><span class="mute">James, Dana</span></div></div>
+    <div class="day"><b>Fri 11</b><div class="ev">11:00 AM<br>Whitaker funeral, St. Anne's<br><span class="mute">James, Sarah, hearse, livestream on</span></div></div>
+    <div class="day"><b>Sat 12</b><div id="calendar-memorial" class="ev"></div></div>
+  </div>
+  <div style="margin-top:14px"><button class="btn pri">Add to the calendar</button></div>
+</section>
+
+<section id="b-flowers">
+  <h1>Flower orders</h1>
+  <div class="replaces">Replaces a commission you never see. Every order, the florist who made it, and your share.</div>
+  <div class="grid g3">
+    <div class="card stat"><b>7</b>Orders this week</div>
+    <div class="card stat"><b>$742</b>Sold this week</div>
+    <div class="card stat" data-tour="flower-share"><b>$111</b>Your share, 15 percent</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <table>
+      <tr><th>For</th><th>From</th><th>Arrangement</th><th>Deliver to</th><th class="num">Price</th><th class="num">Your share</th></tr>
+      <tr><td>Whitaker</td><td>Carol Jensen</td><td>Garden basket</td><td>Visitation</td><td class="num">$85</td><td class="num">$12.75</td></tr>
+      <tr><td>Whitaker</td><td>Maple Ridge Elementary staff</td><td>Standing spray</td><td>Funeral</td><td class="num">$165</td><td class="num">$24.75</td></tr>
+      <tr><td>Whitaker</td><td>The Okafor family</td><td>White lilies</td><td>Visitation</td><td class="num">$95</td><td class="num">$14.25</td></tr>
+      <tr><td>Callahan</td><td>Local 204</td><td>Standing spray</td><td>Memorial</td><td class="num">$165</td><td class="num">$24.75</td></tr>
+      <tr><td>Callahan</td><td>Denise Park</td><td>Peace plant</td><td>Family home</td><td class="num">$62</td><td class="num">$9.30</td></tr>
+    </table>
+  </div>
+  <p class="mute small" style="margin-top:10px">Maple Ridge Florist gets each order by text and email the moment it is placed.</p>
+</section>
+
+<section id="b-leads">
+  <h1>Plan-ahead requests</h1>
+  <div class="replaces">Replaces forms that sit in an inbox. Each request has a next step and a date.</div>
+  <div class="card">
+    <table>
+      <tr><th>Name</th><th>Wants</th><th>Asked</th><th>Next step</th><th></th></tr>
+      <tr data-tour="lead-first"><td><b>Thomas Reyes</b><br><span class="mute small">(555) 014-3390</span></td><td>Cremation, memorial service<br><span class="mute small">Wants to pay in advance</span></td><td>Today</td><td><span class="pill warm">Call today</span></td><td><button class="btn">Mark called</button></td></tr>
+      <tr><td><b>Linda Voss</b><br><span class="mute small">(555) 014-9012</span></td><td>Not sure yet</td><td>Saturday</td><td><span class="pill warm">Call today</span></td><td><button class="btn">Mark called</button></td></tr>
+      <tr><td><b>Harold and June Abbott</b><br><span class="mute small">(555) 014-4455</span></td><td>Burial, traditional funeral</td><td>Nov 30</td><td><span class="pill">Meeting Dec 15</span></td><td><button class="btn">Open</button></td></tr>
+      <tr><td><b>Priya Nair</b><br><span class="mute small">(555) 014-6621</span></td><td>Cremation, no service</td><td>Nov 22</td><td><span class="pill ok">Plan signed</span></td><td><button class="btn">Open</button></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="b-paper">
+  <h1>Paperwork</h1>
+  <p class="lead">Robert J. Callahan &middot; <span id="paper-count"></span></p>
+  <div class="replaces">Replaces the folder checklist. Forms fill themselves from the case, and nothing gets missed.</div>
+  <div class="card" id="paper-list"></div>
+</section>
+
+<section id="b-pay">
+  <h1>Payments</h1>
+  <div class="replaces">Replaces the ledger and the reminder you forgot to send. Balances and what is covered by insurance.</div>
+  <div class="grid g3">
+    <div class="card stat"><b>$11,960</b>Owed to you</div>
+    <div class="card stat"><b>$6,200</b>Waiting on insurance</div>
+    <div class="card stat"><b>$9,440</b>Received this month</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <table data-tour="pay-table">
+      <tr><th>Family</th><th class="num">Total</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th><th></th></tr>
+      <tr><td>Whitaker</td><td class="num">$8,430</td><td class="num">$4,250</td><td class="num">$4,180</td><td><span class="pill">Deposit paid</span></td><td><button class="btn" data-tour="pay-link">Send pay link</button></td></tr>
+      <tr><td>Callahan</td><td class="num">$3,950</td><td class="num">$2,370</td><td class="num">$1,580</td><td><span class="pill">Deposit paid</span></td><td><button class="btn">Send pay link</button></td></tr>
+      <tr><td>Donnelly</td><td class="num">$6,200</td><td class="num">$0</td><td class="num">$6,200</td><td><span class="pill warm">Insurance assigned</span></td><td><button class="btn">Open claim</button></td></tr>
+      <tr><td>Brandt</td><td class="num">$5,190</td><td class="num">$5,190</td><td class="num">$0</td><td><span class="pill ok">Paid in full</span></td><td><button class="btn">Receipt</button></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="b-prices">
+  <h1>Price list</h1>
+  <p class="lead">Change a price here and it changes on the website and on every new statement.</p>
+  <div class="replaces">Replaces updating prices in three places. One list, used everywhere.</div>
+  <div class="card"><table id="price-edit"></table></div>
+  <div class="row" style="margin-top:14px"><button class="btn pri" data-tour="price-save" onclick="savePrices()">Save prices</button><a data-go="f-prices" data-tour="price-see" href="#">See it on the family site</a></div>
+  <div class="done" id="price-done" style="margin-top:10px">Saved. The family site and new statements now show these prices.</div>
+</section>
+
+<section id="b-after">
+  <h1>Aftercare</h1>
+  <p class="lead">The small things families remember.</p>
+  <div class="replaces">Replaces sticky notes. Reminders appear on the day, already written.</div>
+  <div class="card">
+    <table>
+      <tr><th>When</th><th>Family</th><th>What</th><th></th></tr>
+      <tr data-tour="after-card"><td>Today</td><td>Brandt</td><td>Two weeks since the service. Send a card.</td><td><button class="btn">Mark done</button></td></tr>
+      <tr><td>Dec 12</td><td>Whitaker</td><td>Deliver the guest book and thank-you cards.</td><td><button class="btn">Mark done</button></td></tr>
+      <tr><td>Dec 20</td><td>Nguyen</td><td>First holidays. Send the holiday note.</td><td><button class="btn">Mark done</button></td></tr>
+      <tr><td>Jan 9</td><td>Petrov</td><td>One year. Send the anniversary letter.</td><td><button class="btn">Mark done</button></td></tr>
+    </table>
+  </div>
+  <p class="mute small" style="margin-top:10px">Families who signed up for monthly grief notes get them without anyone lifting a finger.</p>
+</section>
+
+<section id="b-move">
+  <h1>Moving in</h1>
+  <p class="lead">Everything from your old website, brought over for you.</p>
+  <div class="replaces">Replaces starting from zero. Your history comes with you, and old links keep working.</div>
+  <div class="grid g4">
+    <div class="card stat"><b>2,184</b>Obituaries moved</div>
+    <div class="card stat"><b>31,402</b>Condolences moved</div>
+    <div class="card stat"><b>5,960</b>Photos moved</div>
+    <div class="card stat"><b>2,184</b>Old links still working</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <table>
+      <tr><td>Obituaries, 2006 to today</td><td><span class="pill ok">Done</span></td></tr>
+      <tr><td>Condolences and photos on each page</td><td><span class="pill ok">Done</span></td></tr>
+      <tr><td>Old page addresses point to the new pages</td><td><span class="pill ok">Done</span></td></tr>
+      <tr><td>Your domain, hartwellandsons.example, is in your name</td><td><span class="pill ok">Done</span></td></tr>
+      <tr><td>Tribute videos</td><td><span class="pill warm">41 of 58 moved</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="b-settings">
+  <h1>Settings</h1>
+  <div class="replaces">Replaces a support ticket for every small change.</div>
+  <div class="grid g2">
+    <div class="card stack">
+      <h3>Your funeral home</h3>
+      <div class="field"><label>Name</label><input type="text" value="Hartwell &amp; Sons Funeral Home"></div>
+      <div class="field"><label>Phone</label><input type="tel" value="(555) 014-2200"></div>
+      <div class="field"><label>Address</label><input type="text" value="14 Elm Street, Maple Ridge"></div>
+      <div class="field"><label>Website address</label><input type="text" value="hartwellandsons.example"></div>
+    </div>
+    <div class="card stack">
+      <h3>Staff logins</h3>
+      <table>
+        <tr><td>James Hartwell</td><td><span class="pill">Owner</span></td></tr>
+        <tr><td>Sarah Hartwell</td><td><span class="pill">Director</span></td></tr>
+        <tr><td>Dana Morales</td><td><span class="pill">Staff</span></td></tr>
+      </table>
+      <div><button class="btn">Add a person</button></div>
+      <h3>Flower partner</h3>
+      <div class="field"><label>Florist</label><input type="text" value="Maple Ridge Florist"></div>
+      <div class="field"><label>Your share of each order</label><input type="text" value="15 percent"></div>
+    </div>
+  </div>
+  <div style="margin-top:14px"><button class="btn pri" onclick="flash('set-done')">Save</button></div>
+  <div class="done" id="set-done" style="margin-top:10px">Saved.</div>
+</section>
+
+</main>
+</div>
+
+<script>
+var PAGES = {
+  f: [['f-home','Home'],['f-obits','Obituaries'],['f-obit','Obituary page'],['f-flowers','Send flowers'],['f-donate','Donate in memory'],['f-need','A death has occurred'],['f-prices','Services and prices'],['f-plan','Plan ahead'],['f-grief','Grief support'],['f-about','About us']],
+  b: [['b-today','Today'],['b-call','First call'],['b-cases','Cases'],['b-arrange','Arrangements'],['b-editor','Obituary editor'],['b-tributes','Condolences'],['b-calendar','Calendar'],['b-flowers','Flower orders'],['b-leads','Plan-ahead requests'],['b-paper','Paperwork'],['b-pay','Payments'],['b-prices','Price list'],['b-after','Aftercare'],['b-move','Moving in'],['b-settings','Settings']]
+};
+var OBITS = [
+  {id:'eleanor-whitaker', n:'Eleanor M. Whitaker', i:'EW', d:'1941 to 2026', s:'Funeral Friday, 11:00 AM'},
+  {id:'robert-callahan', n:'Robert J. Callahan', i:'RC', d:'1952 to 2026', s:'Memorial service', when:'Saturday, Dec 12 at 2:00 PM', where:'Hartwell & Sons chapel', story:'Bob spent thirty years with Local 204. At home he kept a workbench with two stools, one for himself and one for whoever had brought a broken thing by. His wife Maureen invites friends to bring a photograph or a story to the chapel on Saturday.'},
+  {id:'peggy-donnelly', n:'Margaret "Peggy" Donnelly', i:'MD', d:'1938 to 2026', s:'Service Monday, Dec 14', story:'Peggy ran the church supper kitchen with a pencil behind her ear and a handwritten list of who needed a plate taken home. Her son Paul remembers that she always counted the delivery drivers, too.'},
+  {id:'walter-brandt', n:'Walter H. Brandt', i:'WB', d:'1935 to 2026', s:'Service held Nov 23', story:'Walter laid the floorboards in half the houses on Mill Street. After retirement he made wooden trains for his grandchildren. Helen brought the little blue engine to his service.'},
+  {id:'linh-nguyen', n:'Linh Nguyen', i:'LN', d:'1947 to 2026', s:'Service held Nov 14', story:'Linh grew herbs in coffee tins on her porch. Neighbors who stopped to admire them came away with cuttings wrapped in damp newspaper. Her family gathered at the chapel in November.'},
+  {id:'anton-petrov', n:'Anton Petrov', i:'AP', d:'1929 to 2026', s:'Service held Jan 9', story:'Anton repaired clocks and sang bass in the winter choir. His friends remember him arriving early for rehearsal to tune the piano by ear.'},
+  {id:'rose-ellis', n:'Rose Ellis', i:'RE', d:'1940 to 2019', s:'Memorial held June 8', story:'Rose kept the library open late on Thursdays for the mill workers coming off shift. At her memorial, former readers filled a table with books she had put into their hands.'},
+  {id:'henry-brooks', n:'Henry Brooks', i:'HB', d:'1931 to 2012', s:'Visitation held October 12', story:'Henry drove the Elm Street bus route for twenty-seven years. On his last run the children gave him a paper bus with their names in every window. He kept it on the mantel.'},
+  {id:'alice-marsh', n:'Alice Marsh', i:'AM', d:'1924 to 2006', s:'Memorial held May 20', story:'Alice stitched the curtains for the old school stage and stayed through every opening night. Her daughters set out her sewing basket at the chapel beside a photograph of the first production.'}
+];
+var robert = OBITS.find(o => o.id === 'robert-callahan');
+function memorialTime(o){ return o.s + ' · ' + o.when + ' · ' + o.where; }
+var FLOWERS = [['Garden basket',85],['White lilies',95],['Standing spray',165],['Peace plant',62],['Roses in a vase',110],['Wreath',140]];
+var PRICES = [['Basic services of director and staff',2495],['Transfer into our care',395],['Embalming',895],['Use of chapel for visitation',550],['Use of chapel for funeral',650],['Hearse',395],['Oak casket',2450],['Direct cremation',1495],['Urn',260],['Memorial folders, 100',150]];
+var PACKAGES = [['Traditional funeral','Visitation, funeral service, burial',[0,1,2,3,4,5]],['Cremation with memorial','Cremation, memorial service in our chapel',[0,1,4,7]],['Direct cremation','No service, ashes returned to the family',[7]]];
+var CASES = [['Eleanor M. Whitaker','Anne Whitaker-Lowe','Services this week','Collect balance'],['Robert J. Callahan','Maureen Callahan','Awaiting cremation','Sign authorization'],['Margaret Donnelly','Paul Donnelly','Arranging','Publish obituary'],['Walter H. Brandt','Helen Brandt','Complete','Send two-week card']];
+var TRIBS = [
+  {to:'Eleanor M. Whitaker', by:'Mark Sullivan', t:'She taught my whole family. Three kids, and she remembered each of us twenty years later.', flag:''},
+  {to:'Robert J. Callahan', by:'Local 204', t:'Bob was the first one in and the last one out for thirty years. Rest easy, brother.', flag:''},
+  {to:'Eleanor M. Whitaker', by:'best-deals-4u', t:'Great post! Visit my site for cheap watches.', flag:'Looks like spam'}
+];
+var PAPER = [['First call sheet',1],['Death certificate details sent to the state',1],['Doctor signed the cause of death',1],['Cremation authorization signed by next of kin',0],['Medical examiner approval for cremation',0],['Burial or transit permit',0],['Veteran benefits form',0],['Social Security notified',1]];
+
+function money(n){ return '$' + n.toLocaleString('en-US'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function el(id){ return document.getElementById(id); }
+var current = {f:'f-home', b:'b-today'}, activeSide = 'f';
+
+function side(s){
+  show(current[s]);
+}
+function show(id){
+  if (!el(id)) return;
+  var s = id.charAt(0);
+  var route = id === 'f-notice' ? 'notice/' + selectedNotice.id : id;
+  // A first visit with no hash stays on the bare address, so the browser has no anchor to scroll to.
+  if (location.hash.slice(1) !== route && (location.hash || id !== 'f-home')) history.pushState(null, '', '#' + route);
+  activeSide = s; current[s] = id;
+  el('sw-f').className = s === 'f' ? 'on' : '';
+  el('sw-b').className = s === 'b' ? 'on' : '';
+  document.querySelectorAll('section').forEach(function(x){ x.className = x.id === id ? 'on' : ''; });
+  document.body.dataset.side = s;
+  ['f','b'].forEach(function(key){ el('sw-' + key).setAttribute('aria-pressed', key === s); });
+  var familyPages = ['f-home','f-obits','f-prices','f-plan','f-grief','f-about'];
+  var selected = ['f-obit','f-notice','f-flowers','f-donate'].includes(id) ? 'f-obits' : id;
+  var pages = s === 'b' ? PAGES.b : PAGES.f.filter(function(p){ return familyPages.includes(p[0]); });
+  el(s === 'b' ? 'nav' : 'family-nav').innerHTML = pages.map(function(p){
+    var badge = p[0] === 'b-tributes' && TRIBS.length ? '<span class="count">' + TRIBS.length + '</span>' : '';
+    return '<button class="' + (p[0] === selected ? 'on' : '') + '" onclick="show(\'' + p[0] + '\')">' + p[1] + badge + '</button>';
+  }).join('');
+  document.querySelector('main').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+function flash(id){ el(id).className = 'done on'; }
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-go]');
+  if (t){ e.preventDefault(); show(t.getAttribute('data-go')); }
+});
+
+var selectedNotice = robert;
+function noticeLink(o){ return o === OBITS[0] ? '#f-obit' : '#notice/' + o.id; }
+function openRoute(){
+  var route = location.hash.slice(1);
+  var o = OBITS.find(item => noticeLink(item) === '#' + route);
+  if(o && o !== OBITS[0]){
+    selectedNotice = o;
+    el('notice-name').textContent = o.n;
+    el('notice-initials').textContent = o.i;
+    el('notice-first').textContent = o.id === 'peggy-donnelly' ? 'Peggy' : o.n.split(' ')[0];
+    el('notice-dates').textContent = o.d + ' · Maple Ridge';
+    el('notice-story').textContent = o.story;
+    el('notice-service').textContent = o.when ? memorialTime(o) : o.s + ' · Hartwell & Sons chapel';
+    show('f-notice');
+  } else {
+    show(Object.values(PAGES).flat().some(page => page[0] === route) ? route : 'f-home');
+  }
+}
+window.addEventListener('hashchange', openRoute);
+
+function obitCard(o){
+  var content = '<span class="avatar">' + o.i + '</span><span class="obit-info"><strong>' + esc(o.n) + '</strong><small>' + o.d.replace(' to ', ' – ') + '</small><span class="service-time">' + (o.when ? o.when : o.s) + '</span></span>';
+  return '<a href="' + noticeLink(o) + '" class="card obituary">' + content + '</a>';
+}
+function renderObits(){
+  var q = (el('obit-search').value || '').toLowerCase();
+  var list = OBITS.filter(function(o){ return o.n.toLowerCase().includes(q.trim()) && o.d.endsWith(el('archive-year').value); });
+  el('obit-list').innerHTML = list.length ? list.map(obitCard).join('') : '<p class="mute">No matching notices. Try another name or year.</p>';
+}
+
+var flowerPick = -1;
+function renderFlowers(){
+  el('flower-grid').innerHTML = FLOWERS.map(function(f, i){
+    return '<div class="card pick' + (i === flowerPick ? ' on' : '') + '" onclick="flowerPick=' + i + ';renderFlowers()"><b style="display:block;margin-top:10px">' + f[0] + '</b>' + money(f[1]) + '</div>';
+  }).join('');
+  el('flower-total').textContent = flowerPick < 0 ? 'Choose an arrangement' : money(FLOWERS[flowerPick][1]);
+}
+
+var donatePick = 1, DONATE = [25, 50, 100, 250];
+function renderDonate(){
+  el('donate-grid').innerHTML = DONATE.map(function(d, i){
+    return '<div class="card pick' + (i === donatePick ? ' on' : '') + '" style="text-align:center;font-weight:700" onclick="donatePick=' + i + ';renderDonate()">' + money(d) + '</div>';
+  }).join('');
+  el('donate-amt').textContent = money(DONATE[donatePick]);
+}
+
+function plan(n){
+  [1,2,3].forEach(function(i){ el('plan' + i).style.display = i === n ? 'flex' : 'none'; el('ps' + i).className = i <= n ? 'on' : ''; });
+}
+
+var PRICE_KEY = 'hartwell-prices';
+function touring(){ return document.body.classList.contains('touring'); }
+function loadPrices(){
+  try {
+    var saved = JSON.parse(localStorage.getItem(PRICE_KEY));
+    if (Array.isArray(saved)) PRICES.forEach(function(p, i){ if (saved[i] >= 0) p[1] = saved[i]; });
+  } catch (e) {}
+}
+function storePrices(){
+  if (touring()) return;
+  try { localStorage.setItem(PRICE_KEY, JSON.stringify(PRICES.map(function(p){ return p[1]; }))); } catch (e) {}
+}
+function renderPriceViews(){
+  el('price-table').innerHTML = PRICES.map(function(p){ return '<tr><td>' + p[0] + '</td><td class="num">' + money(p[1]) + '</td></tr>'; }).join('');
+  el('package-grid').innerHTML = PACKAGES.map(function(p){
+    var total = p[2].reduce(function(a, i){ return a + PRICES[i][1]; }, 0);
+    return '<div class="card"><h3>' + p[0] + '</h3><p class="mute small" style="margin-top:4px">' + p[1] + '</p><p style="font-size:24px;font-family:Georgia,serif;margin-top:10px">' + money(total) + '</p></div>';
+  }).join('');
+}
+function renderPrices(){
+  renderPriceViews();
+  el('price-edit').innerHTML = '<tr><th>Item</th><th class="num">Price</th></tr>' + PRICES.map(function(p, i){
+    return '<tr><td>' + p[0] + '</td><td class="num"><input type="number" data-price="' + i + '" value="' + p[1] + '" style="width:120px;text-align:right"></td></tr>';
+  }).join('');
+}
+function readPrices(){
+  document.querySelectorAll('[data-price]').forEach(function(x){ PRICES[+x.getAttribute('data-price')][1] = Math.max(0, parseInt(x.value, 10) || 0); });
+  storePrices();
+}
+function savePrices(){
+  readPrices(); renderPrices(); renderArr(); flash('price-done');
+  clearTimeout(savePrices.hide);
+  savePrices.hide = setTimeout(function(){ el('price-done').className = 'done'; }, 3000);
+}
+// Every keystroke updates the family site and statements, here and in any other open tab.
+el('price-edit').addEventListener('input', function(){ readPrices(); renderPriceViews(); renderArr(); });
+window.addEventListener('storage', function(e){
+  if (e.key !== PRICE_KEY || touring()) return;
+  loadPrices(); renderPrices(); renderArr();
+});
+loadPrices();
+
+var arrOn = [0,1,2,3,4,5,6,9];
+function renderArr(){
+  el('arr-items').innerHTML = PRICES.map(function(p, i){
+    return '<label class="check"><input type="checkbox" ' + (arrOn.indexOf(i) >= 0 ? 'checked' : '') + ' onchange="toggleArr(' + i + ')"><span style="flex:1">' + p[0] + '</span><span>' + money(p[1]) + '</span></label>';
+  }).join('');
+  var total = 0;
+  el('arr-statement').innerHTML = arrOn.slice().sort(function(a, b){ return a - b; }).map(function(i){ total += PRICES[i][1]; return '<tr><td>' + PRICES[i][0] + '</td><td class="num">' + money(PRICES[i][1]) + '</td></tr>'; }).join('') || '<tr><td class="mute">Nothing chosen yet.</td></tr>';
+  el('arr-total').textContent = money(total);
+}
+function toggleArr(i){ var k = arrOn.indexOf(i); if (k >= 0) arrOn.splice(k, 1); else arrOn.push(i); renderArr(); }
+
+function preview(){
+  var name = el('ed-name').value.trim();
+  el('pv-name').textContent = name || 'Name';
+  el('pv-dates').textContent = el('ed-born').value + ' to ' + el('ed-died').value;
+  el('pv-story').textContent = el('ed-story').value;
+  el('pv-service').textContent = el('ed-service').value;
+  var parts = name.replace(/"[^"]*"/g, '').split(/\s+/).filter(Boolean);
+  el('pv-av').textContent = parts.length ? (parts[0].charAt(0) + (parts.length > 1 ? parts[parts.length - 1].charAt(0) : '')).toUpperCase() : '';
+}
+
+function renderTribs(){
+  el('trib-list').innerHTML = TRIBS.map(function(t, i){
+    return '<div class="card"><div class="row between"><b>' + t.by + '</b><span class="mute small">on ' + t.to + "'s page</span></div><p style=\"margin-top:6px\">" + t.t + '</p>' + (t.flag ? '<p style="margin-top:8px"><span class="pill bad">' + t.flag + '</span></p>' : '') + '<div class="row" style="margin-top:12px"><button class="btn ok" onclick="tribDone(' + i + ')">Approve</button><button class="btn no" onclick="tribDone(' + i + ')">Reject</button></div></div>';
+  }).join('');
+  el('trib-count').textContent = TRIBS.length;
+  el('today-trib').textContent = TRIBS.length;
+  el('trib-done').className = TRIBS.length ? 'done' : 'done on';
+}
+function tribDone(i){ TRIBS.splice(i, 1); renderTribs(); if (activeSide === 'b') show(current.b); }
+
+function renderPaper(){
+  el('paper-list').innerHTML = PAPER.map(function(p, i){
+    return '<label class="check"><input type="checkbox" ' + (p[1] ? 'checked' : '') + ' onchange="PAPER[' + i + '][1]=this.checked?1:0;renderPaper()"><span style="flex:1">' + p[0] + '</span>' + (p[1] ? '<span class="pill ok">Done</span>' : '<span class="pill warm">To do</span>') + '</label>';
+  }).join('');
+  var done = PAPER.filter(function(p){ return p[1]; }).length;
+  el('paper-count').textContent = done + ' of ' + PAPER.length + ' done';
+}
+
+var whitakerCase = CASES[0], callahanCase = CASES[1];
+function openCallahanCase(){ show('b-cases'); selectCase(true); }
+function selectCase(callahan){
+  el('whitaker-case').hidden = callahan;
+  el('callahan-case').hidden = !callahan;
+  el(callahan ? 'callahan-case' : 'whitaker-case').scrollIntoView({block:'nearest'});
+}
+function renderCases(){
+  el('case-table').innerHTML = '<tr><th>Name</th><th>Family contact</th><th>Status</th><th>Next</th></tr>' + CASES.map(function(c){
+    var person = esc(c[0]);
+    if (c === callahanCase || c === whitakerCase) {
+      person = '<button class="case-link" onclick="selectCase(' + (c === callahanCase) + ')">' + person + '</button>';
+    }
+    return '<tr><td><b>' + person + '</b></td><td>' + esc(c[1]) + '</td><td><span class="pill' + (c[2] === 'Complete' ? ' ok' : '') + '">' + c[2] + '</span></td><td>' + c[3] + '</td></tr>';
+  }).join('');
+}
+function openCase(){
+  var name = el('call-name').value.trim();
+  if (!name){ el('call-done').textContent = 'Add the name of the person who died, then save.'; el('call-done').className = 'done on'; return; }
+  CASES.unshift([name, 'From first call', 'New', 'Bring into our care']);
+  renderCases();
+  el('call-done').textContent = 'Case opened for ' + name + '. The on-call director has been texted.';
+  el('call-done').className = 'done on';
+}
+
+document.querySelectorAll('.replaces').forEach(function(note){
+  var details = document.createElement('details');
+  var label = document.createElement('summary');
+  label.textContent = 'About this demo page';
+  note.before(details);
+  details.append(label, note);
+  details.className = 'demo-details';
+  details.closest('section').append(details);
+});
+Array.from(new Set(OBITS.map(o => o.d.slice(-4)))).forEach(year => el('archive-year').add(new Option(year, year)));
+el('case-memorial').textContent = memorialTime(robert);
+el('home-memorial').innerHTML = '<td><a href="' + noticeLink(robert) + '">' + robert.n + '</a><br><small>' + robert.s + '</small></td><td>' + robert.when + '</td><td>' + robert.where + '</td>';
+var caseButton = '<button class="case-link" onclick="openCallahanCase()">Callahan memorial</button>';
+el('calendar-memorial').innerHTML = caseButton + '<br>' + robert.when + '<br>' + robert.where;
+el('today-memorial').innerHTML = '<td>' + robert.when + '</td><td>' + caseButton + '</td>';
+el('home-obits').innerHTML = OBITS.slice(0, 3).map(obitCard).join('');
+renderObits(); renderFlowers(); renderDonate(); renderPrices(); renderArr(); preview(); renderTribs(); renderPaper(); renderCases();
+openRoute();
+</script>
+<script src="tour-data.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
