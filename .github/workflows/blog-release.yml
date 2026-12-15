@@ -1,0 +1,63 @@
+# Goes in the site repo as .github/workflows/blog-release.yml.
+# Every morning it puts the day's blog snapshot (releases/<date>/) into dist/,
+# commits that to main and deploys to Cloudflare Pages. It deploys itself
+# because a push made with GITHUB_TOKEN does not start the normal deploy workflow.
+name: Blog release
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # 11:00 UTC = 5am (winter) / 6am (summer) in Chicago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Put today's blog snapshot in dist
+        run: |
+          # Nothing to release until the first export has written releases/.
+          if [ ! -f releases/release.mjs ]; then
+            echo "No releases yet; nothing to do."
+            exit 0
+          fi
+          node releases/release.mjs --root .
+
+      - name: Commit and push dist
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- dist)" ]; then
+            echo "dist unchanged"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dist
+          git commit -m "chore: blog release $(TZ=America/Chicago date +%F)"
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare Pages
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 9c5b16159c9395a3465093902203d015
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN secret is not set; skipping deploy"
+            exit 0
+          fi
+          npx --yes wrangler@4 pages deploy dist --project-name funeraldirectorhq-com --branch main
